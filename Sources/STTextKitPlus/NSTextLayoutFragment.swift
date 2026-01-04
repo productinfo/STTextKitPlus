@@ -59,7 +59,7 @@ extension NSTextLayoutFragment {
 
     public func textLineFragment(at location: CGPoint, in textContentManager: NSTextContentManager? = nil) -> NSTextLineFragment? {
         textLineFragments.first { lineFragment in
-            CGRect(origin: layoutFragmentFrame.origin, size: lineFragment.typographicBounds.size).contains(location)
+            lineFragment.typographicBounds.offsetBy(dx: layoutFragmentFrame.origin.x, dy: layoutFragmentFrame.origin.y).contains(location)
         }
     }
 }
