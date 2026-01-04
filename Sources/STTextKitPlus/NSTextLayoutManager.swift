@@ -197,12 +197,10 @@ extension NSTextLayoutManager {
     /// - Returns: An NSTextLocation, or nil. If the method enumerates at least one fragment, it returns the edge of the enumerated range.
     @discardableResult public func enumerateTextLayoutFragments(in range: NSTextRange, options: NSTextLayoutFragment.EnumerationOptions = [], using block: (NSTextLayoutFragment) -> Bool) -> NSTextLocation? {
         enumerateTextLayoutFragments(from: range.location, options: options) { layoutFragment in
-            let shouldContinue = layoutFragment.rangeInElement.location <= range.endLocation
-            if !shouldContinue {
+            guard layoutFragment.rangeInElement.location <= range.endLocation else {
                 return false
             }
-
-            return shouldContinue && block(layoutFragment)
+            return block(layoutFragment)
         }
 
     }
