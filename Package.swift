@@ -14,6 +14,10 @@ let package = Package(
     targets: [
         .target(
             name: "STTextKitPlus"
+        ),
+        .testTarget(
+            name: "STTextKitPlusTests",
+            dependencies: ["STTextKitPlus"]
         )
     ]
 )
