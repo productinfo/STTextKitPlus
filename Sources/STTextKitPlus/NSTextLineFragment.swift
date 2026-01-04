@@ -56,8 +56,12 @@ extension NSTextLineFragment {
             return nil
         }
 
+        guard let startLocation = textContentManager.location(textLayoutFragment.rangeInElement.location, offsetBy: characterRange.location) else {
+            return nil
+        }
+
         return NSTextRange(
-            location: textContentManager.location(textLayoutFragment.rangeInElement.location, offsetBy: characterRange.location)!,
+            location: startLocation,
             end: textContentManager.location(textLayoutFragment.rangeInElement.location, offsetBy: characterRange.location + characterRange.length)
         )
     }

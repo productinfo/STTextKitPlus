@@ -68,17 +68,17 @@ public extension NSTextContentManager {
         let lineIdx: Int?
         if location == documentRange.endLocation {
             lineIdx = max(0, linesElements.count - 1)
-        } else if let foundLineIdx = linesElements.firstIndex(where: { $0.elementRange!.contains(location) }) {
+        } else if let foundLineIdx = linesElements.firstIndex(where: { $0.elementRange?.contains(location) == true }) {
             lineIdx = foundLineIdx
         } else {
             lineIdx = nil
         }
 
-        guard let lineIdx else {
+        guard let lineIdx, let elementRange = linesElements[lineIdx].elementRange else {
             return nil
         }
 
-        let column = offset(from: linesElements[lineIdx].elementRange!.location, to: location)
+        let column = offset(from: elementRange.location, to: location)
         return (row: lineIdx, column: column)
     }
 
@@ -112,14 +112,18 @@ public extension NSTextContentManager {
                 var needAdjustment = false
                 var constrainedElementRange = elementRange
                 if elementRange.contains(range.location) {
-                    // start location
-                    constrainedElementRange = NSTextRange(location: range.location, end: constrainedElementRange.endLocation)!
+                    guard let adjusted = NSTextRange(location: range.location, end: constrainedElementRange.endLocation) else {
+                        return true
+                    }
+                    constrainedElementRange = adjusted
                     needAdjustment = true
                 }
 
                 if elementRange.contains(range.endLocation) {
-                    // end location
-                    constrainedElementRange = NSTextRange(location: constrainedElementRange.location, end: range.endLocation)!
+                    guard let adjusted = NSTextRange(location: constrainedElementRange.location, end: range.endLocation) else {
+                        return true
+                    }
+                    constrainedElementRange = adjusted
                     needAdjustment = true
                     shouldStop = true
                 }
