@@ -37,10 +37,10 @@ import UIKit
 extension NSTextRange {
 
     public convenience init?(_ nsRange: NSRange, in textContentManager: NSTextContentManager) {
-        guard let start = textContentManager.location(textContentManager.documentRange.location, offsetBy: nsRange.location) else {
+        guard let start = textContentManager.location(textContentManager.documentRange.location, offsetBy: nsRange.location),
+              let end = textContentManager.location(start, offsetBy: nsRange.length) else {
             return nil
         }
-        let end = textContentManager.location(start, offsetBy: nsRange.length)
         self.init(location: start, end: end)
     }
 
